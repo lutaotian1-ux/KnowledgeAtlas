@@ -177,15 +177,16 @@ export default function NoteEditClient({
   const previewContent = contentJson
     ? (() => {
         try {
-          const doc = JSON.parse(contentJson);
+          const doc = JSON.parse(contentJson) as { content?: Array<Record<string, unknown>> };
           return doc.content?.map((node: Record<string, unknown>) => {
             if (node.type === "paragraph") {
-              const text = node.content?.map((n: Record<string, unknown>) => n.text).join("") || "";
+              const children = node.content as Array<Record<string, unknown>> | undefined;
+              const text = children?.map((n) => String(n.text || "")).join("") || "";
               return text + "\n\n";
             }
             if (node.type === "heading") {
               return "#".repeat((node.attrs as Record<string, number>)?.level || 1) + " " +
-                (node.content?.map((n: Record<string, unknown>) => n.text).join("") || "") + "\n\n";
+                ((node.content as Array<Record<string, unknown>> | undefined)?.map((n) => String(n.text || "")).join("") || "") + "\n\n";
             }
             return "";
           }).join("") || "";

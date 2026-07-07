@@ -270,7 +270,7 @@ export default function ImageFigureNodeView({
             onMouseDown={(e) => e.preventDefault()}
           >
             <button
-              onClick={() => updateAttributes({ align: "left" })}
+              onClick={() => setAttr({ align: "left" })}
               className={`p-1.5 rounded transition-colors ${
                 align === "left"
                   ? "bg-indigo-600 text-white"
@@ -281,7 +281,7 @@ export default function ImageFigureNodeView({
               <AlignLeft className="w-3.5 h-3.5" />
             </button>
             <button
-              onClick={() => updateAttributes({ align: "center" })}
+              onClick={() => setAttr({ align: "center" })}
               className={`p-1.5 rounded transition-colors ${
                 align === "center"
                   ? "bg-indigo-600 text-white"
@@ -292,7 +292,7 @@ export default function ImageFigureNodeView({
               <AlignCenter className="w-3.5 h-3.5" />
             </button>
             <button
-              onClick={() => updateAttributes({ align: "right" })}
+              onClick={() => setAttr({ align: "right" })}
               className={`p-1.5 rounded transition-colors ${
                 align === "right"
                   ? "bg-indigo-600 text-white"
@@ -305,7 +305,7 @@ export default function ImageFigureNodeView({
             <div className="w-px h-5 bg-slate-600 mx-0.5" />
             <button
               onClick={() =>
-                updateAttributes({ layout: layout === "wide" ? "normal" : "wide" })
+                setAttr({ layout: layout === "wide" ? "normal" : "wide" })
               }
               className={`p-1.5 rounded transition-colors ${
                 layout === "wide"
@@ -318,7 +318,7 @@ export default function ImageFigureNodeView({
             </button>
             <button
               onClick={() =>
-                updateAttributes({ layout: layout === "full" ? "normal" : "full" })
+                setAttr({ layout: layout === "full" ? "normal" : "full" })
               }
               className={`p-1.5 rounded transition-colors ${
                 layout === "full"
@@ -333,7 +333,7 @@ export default function ImageFigureNodeView({
             <button
               onClick={() => {
                 const url = window.prompt("输入新的图片 URL:");
-                if (url?.trim()) updateAttributes({ src: url.trim() });
+                if (url?.trim()) setAttr({ src: url.trim() });
               }}
               className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-700 rounded transition-colors"
               title="替换图片"
